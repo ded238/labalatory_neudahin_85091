@@ -1,0 +1,43 @@
+import sys
+from PyQt5.QtWidgets import (QApplication, QMainWindow, QWidget, QVBoxLayout,
+                             QLabel, QLineEdit, QPushButton)
+
+class MainWindow(QMainWindow):
+    def __init__(self):
+        super().__init__()
+
+        # --- 1. Настройка главного окна ---
+        self.setWindowTitle("Мое первое приложение на PyQt5")
+        self.setGeometry(100, 100, 400, 200)
+
+        # --- 2. Центральный виджет и компоновка ---
+        central_widget = QWidget()
+        self.setCentralWidget(central_widget)
+        layout = QVBoxLayout()
+
+        # --- 3. Компоненты интерфейса ---
+        self.label = QLabel("Введите текст и нажмите кнопку")
+        self.text_input = QLineEdit()
+        self.text_input.setPlaceholderText("Напишите что-нибудь...")
+        self.button = QPushButton("Обновить текст")
+        self.button.clicked.connect(self.update_label)
+
+        # --- 4. Добавление в layout ---
+        layout.addWidget(self.label)
+        layout.addWidget(self.text_input)
+        layout.addWidget(self.button)
+        central_widget.setLayout(layout)
+
+    def update_label(self):
+        text = self.text_input.text()
+        if text:
+            self.label.setText(f"Вы ввели: {text}")
+        else:
+            self.label.setText("Вы ничего не ввели!")
+
+# --- ЗАПУСК ПРИЛОЖЕНИЯ ---
+if __name__ == "__main__":
+    app = QApplication(sys.argv)
+    window = MainWindow()
+    window.show()
+    sys.exit(app.exec_())
